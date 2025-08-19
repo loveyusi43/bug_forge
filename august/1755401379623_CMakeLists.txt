@@ -1,0 +1,12 @@
+cmake_minimum_required(VERSION 3.28)
+project(test LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+add_executable(main main.cc)
+
+find_package(ftxui CONFIG REQUIRED)
+target_link_libraries(main PRIVATE ftxui::dom ftxui::screen ftxui::component)
+
+target_compile_options(main PRIVATE -Wall -Wextra -Wpedantic -Werror)

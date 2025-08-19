@@ -1,0 +1,12 @@
+cmake_minimum_required(VERSION 3.28)
+project(AsioTest)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# 告诉CMake通过vcpkg找到asio
+find_package(Crow CONFIG REQUIRED)
+
+add_executable(asio_test test1.cc)
+
+target_link_libraries(asio_test PRIVATE Crow::Crow)
